@@ -5,13 +5,18 @@ from __future__ import annotations
 import unittest
 
 import numpy as np
-import pandas as pd
+
+try:  # pragma: no cover - import guard for optional dependency
+    import pandas as pd
+except ImportError:  # pragma: no cover
+    pd = None
 
 from credit_risk_pgm.config import DataConfig, PROJECT_ROOT
 from credit_risk_pgm.data.preprocess import preprocess_application_train
 from credit_risk_pgm.data.splits import train_valid_test_split
 
 
+@unittest.skipIf(pd is None, "pandas is required for this test.")
 class DataPipelineSmokeTest(unittest.TestCase):
     """Ensure preprocessing and splitting behave on synthetic data."""
 
