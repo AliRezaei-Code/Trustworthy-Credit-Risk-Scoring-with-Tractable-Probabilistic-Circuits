@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credit-risk-pgm"
+version = "0.1.0"
+description = "Trustworthy credit risk scoring with probabilistic circuits"
+authors = [{ name = "Credit Risk Team" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.23",
+    "scikit-learn>=1.3",
+    "lightgbm>=4.0",
+    "matplotlib>=3.7",
+    "seaborn>=0.13",
+    "scipy>=1.10",
+    "spflow>=0.2.0",
+    "joblib>=1.3"
+]
