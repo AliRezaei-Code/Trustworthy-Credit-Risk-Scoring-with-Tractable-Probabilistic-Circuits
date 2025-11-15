@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import sys
 import unittest
+from pathlib import Path
 
 import numpy as np
 
@@ -11,9 +13,14 @@ try:  # pragma: no cover - import guard for optional dependency
 except ImportError:  # pragma: no cover
     pd = None
 
-from credit_risk_pgm.config import DataConfig, PROJECT_ROOT
-from credit_risk_pgm.data.preprocess import preprocess_application_train
-from credit_risk_pgm.data.splits import train_valid_test_split
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SRC_PATH = REPO_ROOT / "src"
+if str(SRC_PATH) not in sys.path:
+    sys.path.insert(0, str(SRC_PATH))
+
+from credit_risk_pgm.config import DataConfig, PROJECT_ROOT  # noqa: E402
+from credit_risk_pgm.data.preprocess import preprocess_application_train  # noqa: E402
+from credit_risk_pgm.data.splits import train_valid_test_split  # noqa: E402
 
 
 @unittest.skipIf(pd is None, "pandas is required for this test.")
